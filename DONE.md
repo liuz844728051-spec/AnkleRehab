@@ -25,3 +25,19 @@ Adapt gates to the actual task. Never lower an acceptance gate to claim completi
 - Not run:
 - Blocked:
 - Remaining decisions and risks:
+
+## Acceptance record · functionality audit (2026-12-16)
+
+- Base commit: `2b7ec1275a8f396ef3e591e0fece860e29aad6c3`
+- Scope: 7 static HTML pages and their client-side behaviors. Preserve medical guidance, BMI threshold tables, embedded media, and existing feature intent.
+- Deliverables: targeted fixes, reproducible offline regression tests and this record.
+
+| Gate | Status | Evidence |
+|---|---|---|
+| Seven HTML pages: inline JavaScript syntax, static anchors, duplicate IDs, viewport meta, embedded media and downloads | PASS | `python tests/static-check.py .` — 7 pages, 26 embedded image payloads and 2 download payloads; no errors |
+| Synthetic DOM/storage logic regression | PASS | `node tests/logic-mock.cjs .` — 16/16 passed; baseline 7 passed, 9 failed |
+| Real Chromium desktop/mobile rendering and console | BLOCKED | Chromium launcher present but browser binary absent; browser test could not start |
+| Physical camera, JPEG capture, actual optical flicker reduction, iOS store/share, actual print output | NOT RUN | Requires browser and/or compatible hardware |
+| External reference links, live GitHub Pages publication, medical accuracy or clinical validation | NOT RUN | No external navigation or patient data used |
+
+All PASS results above are explicitly limited to static or mocked logic assertions. No clinical content/threshold changes made. A live browser regression remains required before declaring end-to-end functionality or visual acceptance complete.
